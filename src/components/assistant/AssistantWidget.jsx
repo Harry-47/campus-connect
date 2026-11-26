@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react'
-import { useLocation } from 'react-router-dom'
 import { ArrowUp, RotateCcw, Sparkles, X } from 'lucide-react'
 import { useAuth } from '@/context/AuthContext'
 import { useAssistant } from '@/hooks/useAssistant'
@@ -58,20 +57,6 @@ export function AssistantWidget() {
   const [open, setOpen] = useState(false)
   const [input, setInput] = useState('')
   const scrollRef = useRef(null)
-
-  // Auto-open once per browser session, ~3.5s after landing on the home page.
-  const { pathname } = useLocation()
-  useEffect(() => {
-    if (pathname !== '/home') return
-    try {
-      if (sessionStorage.getItem('cc-assistant-intro')) return
-    } catch { /* storage blocked */ }
-    const t = setTimeout(() => {
-      setOpen(true)
-      try { sessionStorage.setItem('cc-assistant-intro', '1') } catch { /* ignore */ }
-    }, 3500)
-    return () => clearTimeout(t)
-  }, [pathname])
 
   useEffect(() => {
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: 'smooth' })

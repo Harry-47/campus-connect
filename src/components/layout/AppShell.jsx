@@ -68,9 +68,9 @@ export function AppShell() {
       </aside>
 
       {/* Mobile top bar */}
-      <header className="glass-strong sticky top-0 z-30 flex items-center justify-between rounded-b-2xl px-4 py-3 lg:hidden">
+      <header className="glass-strong relative z-30 flex items-center justify-between gap-2 rounded-b-2xl px-4 py-3 lg:hidden">
         <Logo to="/home" />
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           {isAdmin && (
             <Link to="/admin" className={buttonVariants({ variant: 'gold', size: 'sm' })}>
               Admin

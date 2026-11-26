@@ -19,11 +19,11 @@ const roles = [
 export default function Landing() {
   return (
     <div className="min-h-screen px-4">
-      <header className="mx-auto flex max-w-6xl items-center justify-between py-5">
+      <header className="mx-auto flex max-w-6xl items-center justify-between gap-3 py-5">
         <Logo />
-        <div className="flex gap-2">
-          <Link to="/login" className={buttonVariants({ variant: 'ghost' })}>Sign in</Link>
-          <Link to="/signup" className={buttonVariants({ variant: 'primary' })}>Get started</Link>
+        <div className="flex shrink-0 gap-1.5 sm:gap-2">
+          <Link to="/login" className={buttonVariants({ variant: 'ghost', size: 'sm', className: 'sm:h-10 sm:px-4 sm:text-sm' })}>Sign in</Link>
+          <Link to="/signup" className={buttonVariants({ variant: 'primary', size: 'sm', className: 'sm:h-10 sm:px-4 sm:text-sm' })}>Join</Link>
         </div>
       </header>
 
