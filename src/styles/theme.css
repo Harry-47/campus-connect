@@ -1,0 +1,95 @@
+/* =====================================================================
+   Campus Connect — DESIGN TOKENS (single source of truth)
+   Every color, font, radius and glass effect is defined here once.
+   Tailwind turns each --color-* into classes: bg-ink-900, text-brand-400,
+   border-gold-500, etc. Change a value here → the whole app updates.
+   Palette: dark graphite greys · University blue · metallic gold
+   ===================================================================== */
+
+@theme {
+  /* Fonts */
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", ui-sans-serif, sans-serif;
+
+  /* Graphite greys (backgrounds, surfaces, text) */
+  --color-ink-50: #f5f7fa;
+  --color-ink-100: #e6e9ef;
+  --color-ink-200: #c9ced8;
+  --color-ink-300: #a3aab8;
+  --color-ink-400: #7b8394;
+  --color-ink-500: #5a6172;
+  --color-ink-600: #424857;
+  --color-ink-700: #2f3440;
+  --color-ink-800: #1f232c;
+  --color-ink-900: #151820;
+  --color-ink-950: #0b0d12;
+
+  /* Brand blue (primary actions, links, focus) */
+  --color-brand-200: #bfdbfe;
+  --color-brand-300: #93c5fd;
+  --color-brand-400: #60a5fa;
+  --color-brand-500: #3b82f6;
+  --color-brand-600: #2563eb;
+  --color-brand-700: #1d4ed8;
+  --color-brand-900: #172554;
+
+  /* Metallic gold (admin, highlights, pinned) */
+  --color-gold-200: #f6e7b0;
+  --color-gold-300: #ecd27a;
+  --color-gold-400: #dfbd4f;
+  --color-gold-500: #d4af37;
+  --color-gold-600: #b8932a;
+  --color-gold-700: #8f701d;
+
+  /* Status */
+  --color-success-400: #34d399;
+  --color-danger-400: #f87171;
+  --color-danger-500: #ef4444;
+  --color-warning-400: #fbbf24;
+
+  /* Shape */
+  --radius-glass: 1.25rem;
+}
+
+/* ---------- Liquid-glass surfaces ---------- */
+@utility glass {
+  background: rgb(255 255 255 / 0.045);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border: 1px solid rgb(255 255 255 / 0.08);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.07),
+    0 12px 32px -16px rgb(0 0 0 / 0.7);
+}
+
+@utility glass-strong {
+  background: rgb(21 24 32 / 0.72);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  border: 1px solid rgb(255 255 255 / 0.1);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.08),
+    0 24px 48px -20px rgb(0 0 0 / 0.8);
+}
+
+/* ---------- Metallic gold ---------- */
+@utility bg-gold-metal {
+  background: linear-gradient(135deg, #f6e7b0 0%, #d4af37 38%, #a8862a 62%, #ecd27a 100%);
+}
+
+@utility text-gold-metal {
+  background: linear-gradient(135deg, #f6e7b0 0%, #d4af37 45%, #b8932a 70%, #ecd27a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- App background: graphite with soft blue/gold light ---------- */
+@utility bg-app {
+  background-color: var(--color-ink-950);
+  background-image:
+    radial-gradient(60rem 40rem at 10% -10%, rgb(59 130 246 / 0.16), transparent 60%),
+    radial-gradient(50rem 35rem at 110% 10%, rgb(212 175 55 / 0.08), transparent 60%),
+    radial-gradient(40rem 30rem at 50% 110%, rgb(37 99 235 / 0.1), transparent 60%);
+  background-attachment: fixed;
+}
