@@ -37,7 +37,7 @@ export default function ClubDetail() {
             <h1 className="text-2xl font-bold">{club.name}</h1>
             <p className="mt-1 text-sm text-ink-300">{club.description}</p>
             <p className="mt-2 flex items-center gap-1 text-xs text-ink-400">
-              <Users className="h-3.5 w-3.5" /> {club.member_count} members
+              <Users className="h-3.5 w-3.5" /> {club.member_count} {club.member_count === 1 ? 'member' : 'members'}
               {canModerate(club.id) && <span className="ml-2 inline-flex items-center gap-1 text-brand-300"><Shield className="h-3.5 w-3.5" /> You moderate this club</span>}
             </p>
           </div>

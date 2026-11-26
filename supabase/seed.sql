@@ -33,6 +33,10 @@ insert into public.announcements (title, body, link_url, is_pinned, published_at
 --   hod@uos.edu.pk, cr@uos.edu.pk, gr@uos.edu.pk, mod@uos.edu.pk, student@uos.edu.pk
 -- Then run the block below.
 
+-- Remove duplicates in case Part A was run more than once
+delete from public.announcements a using public.announcements b where a.title = b.title and a.ctid > b.ctid;
+delete from public.events a using public.events b where a.title = b.title and a.ctid > b.ctid;
+
 update public.profiles p set role = 'admin', admin_title = 'HOD'
   from auth.users u where u.id = p.id and u.email = 'hod@uos.edu.pk';
 update public.profiles p set role = 'admin', admin_title = 'Head CR'
