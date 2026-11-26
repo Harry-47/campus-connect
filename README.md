@@ -6,6 +6,8 @@ with role-based access for **Students**, **Club Moderators** and **Admins (HOD, 
 
 Built for the Air Nexus 2026 Webathon.
 
+**Live demo:** https://campus-connect-three-beta.vercel.app
+
 ## Features
 
 | Area | What works |
