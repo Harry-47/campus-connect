@@ -10,6 +10,7 @@ import { useHomeFeed } from '@/hooks/usePosts'
 import { useAnnouncements } from '@/hooks/useAnnouncements'
 import { useEvents } from '@/hooks/useEvents'
 import { useMyMemberships } from '@/hooks/useClubs'
+import { firstName } from '@/lib/format'
 
 function SectionTitle({ children, to }) {
   return (
@@ -27,7 +28,7 @@ export default function Home() {
   const { ids } = useMyMemberships()
   const { data: announcements = [] } = useAnnouncements()
   const { upcoming } = useEvents()
-  const firstName = (profile?.full_name || profile?.username || '').split(' ')[0]
+  const name = firstName(profile?.full_name || profile?.username || '')
 
   return (
     <div className="grid gap-6 xl:grid-cols-[1fr_20rem]">
@@ -35,7 +36,7 @@ export default function Home() {
         <Card variant="glass" padding="lg" className="relative overflow-hidden">
           <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-brand-500/20 blur-3xl" />
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-metal">Welcome back</p>
-          <h1 className="mt-1 text-2xl font-bold md:text-3xl">Hi {firstName} 👋</h1>
+          <h1 className="mt-1 text-2xl font-bold md:text-3xl">{profile ? `Hi ${name} 👋` : <span className="inline-block h-8 w-40 animate-pulse rounded-lg bg-white/10" />}</h1>
           <p className="mt-1 text-sm text-ink-400">
             {ids.length ? `Latest from your ${ids.length} club${ids.length > 1 ? 's' : ''}.` : 'Join a few clubs to personalise your feed.'}
           </p>

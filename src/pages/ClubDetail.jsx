@@ -1,7 +1,8 @@
 import { useState } from 'react'
-import { useParams } from 'react-router-dom'
-import { Clock, Flame, MessageSquarePlus, Shield, Users } from 'lucide-react'
-import { Button, Card, Tabs } from '@/components/ui'
+import { Link, useParams } from 'react-router-dom'
+import { Clock, Flame, MessageSquarePlus, Shield, ShieldPlus, Users } from 'lucide-react'
+import { useAuth } from '@/context/AuthContext'
+import { Button, buttonVariants, Card, Tabs } from '@/components/ui'
 import { EmptyState, QueryState, ErrorState, ListSkeleton } from '@/components/common/States'
 import { UserLink } from '@/components/common/UserLink'
 import { ClubIcon } from '@/components/clubs/ClubCard'
@@ -14,6 +15,7 @@ import { useClubPosts } from '@/hooks/usePosts'
 
 export default function ClubDetail() {
   const { slug } = useParams()
+  const { isAdmin } = useAuth()
   const clubQuery = useClub(slug)
   const club = clubQuery.data
   const [sort, setSort] = useState('new')
@@ -58,7 +60,11 @@ export default function ClubDetail() {
               <MessageSquarePlus className="h-4 w-4" /> New post
             </Button>
           ) : (
-            <p className="text-xs text-ink-400">Join the club to post and comment.</p>
+            <p className="max-w-xs text-right text-xs text-ink-400">
+              {isAdmin
+                ? 'As an admin you can moderate this club without joining. Join it to write posts and comments.'
+                : 'Join the club to post and comment.'}
+            </p>
           )}
         </div>
 
@@ -93,7 +99,14 @@ export default function ClubDetail() {
               ))}
             </ul>
           ) : (
-            <p className="text-sm text-ink-500">No moderators assigned yet.</p>
+            <div className="space-y-3">
+              <p className="text-sm text-ink-500">No moderators assigned yet.</p>
+              {isAdmin && (
+                <Link to="/admin/moderators" className={buttonVariants({ variant: 'gold', size: 'sm', className: 'w-full' })}>
+                  <ShieldPlus className="h-4 w-4" /> Assign a moderator
+                </Link>
+              )}
+            </div>
           )}
         </Card>
         <Card variant="highlight">
