@@ -24,6 +24,14 @@ export function useMyMemberships() {
   return { ...query, ids, isMember: (clubId) => ids.includes(clubId) }
 }
 
+export function useCreateClub() {
+  const { user } = useAuth()
+  return useAppMutation((vars) => clubs.createClub({ ...vars, userId: user.id }), {
+    invalidate: [queryKeys.clubs, ['memberships'], ['stats']],
+    success: (club) => `${club.name} created`,
+  })
+}
+
 export function useToggleMembership() {
   const { user } = useAuth()
   return useAppMutation(

@@ -23,7 +23,7 @@ function SectionTitle({ children, to }) {
 
 // Personal dashboard: feed from your clubs + latest announcements + upcoming events.
 export default function Home() {
-  const { profile } = useAuth()
+  const { profile, isAdmin } = useAuth()
   const feed = useHomeFeed()
   const { ids } = useMyMemberships()
   const { data: announcements = [] } = useAnnouncements()
@@ -78,7 +78,10 @@ export default function Home() {
         <Card variant="highlight" padding="sm" className="flex items-center gap-3">
           <Sparkles className="h-5 w-5 shrink-0 text-gold-400" />
           <p className="text-sm text-ink-300">
-            Missing a club? <Link to="/requests/new" className="font-medium text-gold-300 hover:underline">Request one</Link>
+            Missing a club?{' '}
+            <Link to={isAdmin ? '/clubs' : '/requests/new'} className="font-medium text-gold-300 hover:underline">
+              {isAdmin ? 'Create one' : 'Request one'}
+            </Link>
           </p>
         </Card>
       </aside>

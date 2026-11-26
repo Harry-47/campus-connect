@@ -4,10 +4,14 @@ import { Plus, Search, Users } from 'lucide-react'
 import { PageHeader } from '@/components/common/PageHeader'
 import { EmptyState, QueryState, ListSkeleton } from '@/components/common/States'
 import { ClubCard } from '@/components/clubs/ClubCard'
-import { buttonVariants, Input, Tabs } from '@/components/ui'
+import { ClubForm } from '@/components/clubs/ClubForm'
+import { Button, buttonVariants, Input, Tabs } from '@/components/ui'
+import { useAuth } from '@/context/AuthContext'
 import { useClubs, useMyMemberships } from '@/hooks/useClubs'
 
 export default function Clubs() {
+  const { isAdmin } = useAuth()
+  const [creating, setCreating] = useState(false)
   const clubsQuery = useClubs()
   const { ids: joinedIds } = useMyMemberships()
   const [search, setSearch] = useState('')
@@ -27,9 +31,15 @@ export default function Clubs() {
         title="Explore clubs"
         description="Join the clubs you care about to see their posts in your home feed."
         actions={
-          <Link to="/requests/new" className={buttonVariants({ variant: 'gold' })}>
-            <Plus className="h-4 w-4" /> Request a club
-          </Link>
+          isAdmin ? (
+            <Button variant="gold" onClick={() => setCreating(true)}>
+              <Plus className="h-4 w-4" /> Create a club
+            </Button>
+          ) : (
+            <Link to="/requests/new" className={buttonVariants({ variant: 'gold' })}>
+              <Plus className="h-4 w-4" /> Request a club
+            </Link>
+          )
         }
       />
 
@@ -63,6 +73,7 @@ export default function Clubs() {
           )
         }
       </QueryState>
+      {creating && <ClubForm onClose={() => setCreating(false)} />}
     </>
   )
 }

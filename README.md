@@ -13,7 +13,7 @@ Built for the Air Nexus 2026 Webathon.
 | Area | What works |
 |---|---|
 | Auth | Sign up / sign in. **Only `@uos.edu.pk` emails** (checked in the UI *and* by a database trigger). |
-| Clubs | Explore, search, join / leave, member counts, request a new club, see request status. |
+| Clubs | Explore, search, join / leave, member counts. Students request new clubs (admin approval); admins create clubs directly. |
 | Discussions | Text, link and file/image posts · threaded comments & replies · up/down votes · bookmarks · live comments (Realtime). |
 | Moderation | Moderators pin / delete posts & comments **only in their assigned clubs**. |
 | Announcements | Admins publish with text, link, attachment, pin. Date + time shown. Live toast for everyone when one is published. |

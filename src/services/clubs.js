@@ -14,6 +14,25 @@ export async function getClubBySlug(slug) {
   return data
 }
 
+const slugify = (s) => s.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')
+
+// Admins create clubs directly (RLS: "clubs: admin insert"). The creator joins automatically.
+export async function createClub({ name, description, icon, userId }) {
+  let slug = slugify(name) || 'club'
+  const { count } = await supabase.from('clubs').select('id', { count: 'exact', head: true }).eq('slug', slug)
+  if (count) slug = `${slug}-${Math.random().toString(36).slice(2, 6)}`
+
+  const { data, error } = await supabase
+    .from('clubs')
+    .insert({ name: name.trim(), slug, description: description.trim(), icon: icon || '💬', created_by: userId })
+    .select()
+    .single()
+  if (error) throw error.code === '23505' ? new Error('A club with this name already exists') : error
+
+  await supabase.from('club_members').insert({ club_id: data.id, user_id: userId })
+  return data
+}
+
 // Club ids the user has joined
 export async function listMyMemberships(userId) {
   const { data, error } = await supabase.from('club_members').select('club_id').eq('user_id', userId)

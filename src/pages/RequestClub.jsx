@@ -1,4 +1,6 @@
 import { Inbox } from 'lucide-react'
+import { Navigate } from 'react-router-dom'
+import { useAuth } from '@/context/AuthContext'
 import { PageHeader } from '@/components/common/PageHeader'
 import { QueryState, EmptyState } from '@/components/common/States'
 import { Badge, Button, Card, Field, Input, Textarea } from '@/components/ui'
@@ -11,6 +13,7 @@ const EMPTY = { name: '', icon: '💡', description: '', reason: '' }
 export const STATUS_VARIANT = { pending: 'warning', approved: 'success', rejected: 'danger' }
 
 export default function RequestClub() {
+  const { isAdmin } = useAuth()
   const { values, bind, reset } = useForm(EMPTY)
   const create = useCreateRequest()
   const myRequests = useMyRequests()
@@ -21,6 +24,9 @@ export default function RequestClub() {
     if (values.description.trim().length < 10) return toast.error('Describe the club in at least 10 characters')
     create.mutate(values, { onSuccess: () => reset() })
   }
+
+  // Admins don't need approval — they create clubs directly from the Clubs page.
+  if (isAdmin) return <Navigate to="/clubs" replace />
 
   return (
     <>
