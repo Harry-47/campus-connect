@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowUp, Bot, RotateCcw, Sparkles, X } from 'lucide-react'
+import { useLocation } from 'react-router-dom'
+import { ArrowUp, RotateCcw, Sparkles, X } from 'lucide-react'
 import { useAuth } from '@/context/AuthContext'
 import { useAssistant } from '@/hooks/useAssistant'
 import { Markdown } from '@/lib/markdown'
@@ -58,6 +59,20 @@ export function AssistantWidget() {
   const [input, setInput] = useState('')
   const scrollRef = useRef(null)
 
+  // Auto-open once per browser session, ~3.5s after landing on the home page.
+  const { pathname } = useLocation()
+  useEffect(() => {
+    if (pathname !== '/home') return
+    try {
+      if (sessionStorage.getItem('cc-assistant-intro')) return
+    } catch { /* storage blocked */ }
+    const t = setTimeout(() => {
+      setOpen(true)
+      try { sessionStorage.setItem('cc-assistant-intro', '1') } catch { /* ignore */ }
+    }, 3500)
+    return () => clearTimeout(t)
+  }, [pathname])
+
   useEffect(() => {
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: 'smooth' })
   }, [messages, isThinking, open])
@@ -74,9 +89,11 @@ export function AssistantWidget() {
       <button
         onClick={() => setOpen((o) => !o)}
         aria-label={open ? 'Close assistant' : 'Open Campus Assistant'}
-        className="fixed bottom-24 right-4 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-gold-metal text-ink-950 shadow-[0_10px_30px_-8px_var(--color-gold-500)] ring-1 ring-white/30 transition hover:scale-105 active:scale-95 lg:bottom-6 lg:right-6"
+        className="group fixed bottom-24 right-4 z-40 flex h-14 items-center gap-2 rounded-full bg-gold-metal pl-4 pr-5 font-semibold text-ink-950 shadow-[0_12px_36px_-6px_var(--color-gold-500)] ring-2 ring-gold-200/60 transition hover:scale-105 active:scale-95 lg:bottom-6 lg:right-6"
       >
-        {open ? <X className="h-6 w-6" /> : <Bot className="h-6 w-6" />}
+        {!open && <span className="absolute inset-0 -z-10 animate-ping rounded-full bg-gold-400/40" />}
+        {open ? <X className="h-5 w-5" /> : <Sparkles className="h-5 w-5" />}
+        <span className="text-sm">{open ? 'Close' : 'Ask AI'}</span>
       </button>
 
       {open && (
