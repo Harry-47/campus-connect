@@ -28,11 +28,7 @@ export default function Landing() {
       </header>
 
       <section className="mx-auto max-w-4xl pb-16 pt-14 text-center md:pt-24">
-        <span className="glass inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-medium text-ink-300">
-          <span className="h-1.5 w-1.5 rounded-full bg-gold-400" />
-          University of Sargodha · Department of Computer Science
-        </span>
-        <h1 className="mt-6 text-4xl font-extrabold leading-[1.1] md:text-6xl">
+        <h1 className="text-4xl font-extrabold leading-[1.1] md:text-6xl">
           One home for every
           <br />
           <span className="bg-gradient-to-r from-brand-300 via-brand-400 to-brand-600 bg-clip-text text-transparent">CS conversation</span>
