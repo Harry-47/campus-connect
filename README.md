@@ -84,7 +84,7 @@ npm run dev
 | mod@uos.edu.pk | Moderator of *Web Development* |
 | student@uos.edu.pk | Student |
 
-Password for all demo accounts: set by the team at sign-up (shared with judges separately).
+Password for all demo accounts (test accounts only): `Uos@demo26`
 
 ## Deploy (Vercel)
 

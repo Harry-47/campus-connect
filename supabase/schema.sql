@@ -411,3 +411,14 @@ create policy "attachments: owner delete" on storage.objects for delete to authe
 
 alter publication supabase_realtime add table public.comments;
 alter publication supabase_realtime add table public.announcements;
+
+-- ---------------------------------------------------------------------
+-- 8. TABLE PRIVILEGES (new Supabase projects do not grant these by default)
+--    GRANT lets the role reach the table; RLS above decides which rows.
+-- ---------------------------------------------------------------------
+
+grant usage on schema public to anon, authenticated;
+grant select on all tables in schema public to anon, authenticated;
+grant insert, update, delete on all tables in schema public to authenticated;
+grant usage, select on all sequences in schema public to authenticated;
+grant execute on all functions in schema public to anon, authenticated;
