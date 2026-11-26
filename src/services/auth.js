@@ -18,7 +18,8 @@ export async function signUp({ email, password, fullName, username, semester }) 
 }
 
 export async function signOut() {
-  const { error } = await supabase.auth.signOut()
+  // 'local' = sign out this device only (default 'global' would end the user's sessions everywhere)
+  const { error } = await supabase.auth.signOut({ scope: 'local' })
   if (error) throw error
 }
 

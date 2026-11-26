@@ -8,6 +8,7 @@ import { Avatar, buttonVariants } from '@/components/ui'
 import { RoleBadge } from '@/components/common/RoleBadge'
 import { cn } from '@/lib/utils'
 import { Logo } from './Logo'
+import { AssistantWidget } from '@/components/assistant/AssistantWidget'
 
 const linkClass = ({ isActive }) =>
   cn(
@@ -57,8 +58,9 @@ export function AppShell() {
     <div className="min-h-screen">
       {/* Desktop sidebar */}
       <aside className="glass-strong fixed inset-y-3 left-3 z-30 hidden w-64 flex-col gap-6 rounded-3xl p-4 lg:flex">
-        <Logo to="/home" className="px-2 pt-1" />
-        <nav className="flex-1 space-y-6 overflow-y-auto">
+        <Logo to="/home" className="shrink-0 border-b border-white/10 px-2 pb-4 pt-1" />
+        {/* p-1 keeps the active item's ring from being clipped by the scroll container */}
+        <nav className="-mt-2 flex-1 space-y-6 overflow-y-auto p-1">
           <NavSection items={mainNav} />
           {isAdmin && <NavSection title="Admin" items={adminNav} />}
         </nav>
@@ -87,6 +89,8 @@ export function AppShell() {
           <Outlet />
         </div>
       </main>
+
+      <AssistantWidget />
 
       {/* Mobile bottom nav */}
       <nav className="glass-strong fixed inset-x-3 bottom-3 z-30 flex items-center justify-around rounded-2xl px-2 py-2 lg:hidden">
